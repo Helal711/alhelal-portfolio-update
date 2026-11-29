@@ -1,14 +1,45 @@
 import React from 'react';
 import { SELECTED_PROJECTS } from '../data/cvData';
-import { Flame, Shield, CheckCircle2, BookOpen, Layers } from 'lucide-react';
+import { ProjectItem } from '../types';
+import {
+  ShieldAlert,
+  Smartphone,
+  Store,
+  CheckCircle2,
+  Download,
+  ExternalLink
+} from 'lucide-react';
+
+const renderProjectIcon = (icon: ProjectItem['icon']) => {
+  switch (icon) {
+    case 'fire-safety':
+      return (
+        <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200/80 dark:border-amber-800/50 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 shadow-2xs">
+          <ShieldAlert className="w-6 h-6" aria-hidden="true" />
+        </div>
+      );
+    case 'phone-sound':
+      return (
+        <div className="w-12 h-12 rounded-2xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200/80 dark:border-sky-800/50 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0 shadow-2xs">
+          <Smartphone className="w-6 h-6" aria-hidden="true" />
+        </div>
+      );
+    case 'store':
+      return (
+        <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 shadow-2xs">
+          <Store className="w-6 h-6" aria-hidden="true" />
+        </div>
+      );
+  }
+};
 
 export const Projects: React.FC = () => {
   return (
     <section id="projects" className="py-20 md:py-28 bg-white dark:bg-slate-950">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-3xl mb-14">
           <div className="inline-flex items-center gap-2 mb-2">
             <span className="h-1 w-6 bg-emerald-500 rounded-full" />
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
@@ -19,127 +50,71 @@ export const Projects: React.FC = () => {
             Selected Projects
           </h2>
           <p className="mt-2 text-base text-slate-600 dark:text-slate-300">
-            Documented engineering and operational tools developed from verified field work and safety handbooks.
+            Practical mobile and web applications built for workplace safety, everyday utility, and digital market discovery.
           </p>
         </div>
 
-        {/* Selected Project Case Study */}
-        {SELECTED_PROJECTS.map((proj) => (
-          <div
-            key={proj.title}
-            className="rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 sm:p-10 lg:p-12 shadow-sm"
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              
-              {/* Left Column: Project Case Study Info */}
-              <div className="lg:col-span-7">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/40 text-amber-800 dark:text-amber-300 text-xs font-bold uppercase tracking-wider mb-4">
-                  <Flame className="w-3.5 h-3.5" />
-                  <span>Industrial Safety Digitalization</span>
+        {/* Responsive 3-Card Application Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          {SELECTED_PROJECTS.map((proj) => (
+            <article
+              key={proj.id}
+              className="group flex flex-col rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-7 sm:p-8 shadow-sm hover:shadow-lg hover:border-emerald-500/40 dark:hover:border-emerald-500/40 transition-all duration-300"
+            >
+              {/* Icon & Header */}
+              <div className="flex items-start gap-4 mb-5">
+                {renderProjectIcon(proj.icon)}
+                <div className="min-w-0">
+                  <h3 className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-snug">
+                    {proj.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm font-semibold text-emerald-600 dark:text-emerald-400 mt-1 leading-snug">
+                    {proj.tagline}
+                  </p>
                 </div>
+              </div>
 
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                  {proj.title}
-                </h3>
+              {/* Concise Description */}
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                {proj.description}
+              </p>
 
-                <h4 className="text-sm sm:text-base font-semibold text-emerald-600 dark:text-emerald-400 mt-1 mb-4">
-                  {proj.tagline}
+              {/* Key Features */}
+              <div className="flex-1 mb-7 pt-5 border-t border-slate-200/80 dark:border-slate-800">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3.5">
+                  Key Features
                 </h4>
-
-                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
-                  {proj.description}
-                </p>
-
-                {/* Highlights */}
-                <div className="space-y-3 mb-8">
-                  {proj.highlights.map((item, hIdx) => (
-                    <div key={hIdx} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                      <span className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-medium leading-normal">
-                        {item}
+                <ul className="space-y-2">
+                  {proj.features.map((feature, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <CheckCircle2
+                        className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                      <span className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-snug">
+                        {feature}
                       </span>
-                    </div>
+                    </li>
                   ))}
-                </div>
-
-                {/* Tags */}
-                <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-slate-200 dark:border-slate-800">
-                  <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-2">
-                    Scope:
-                  </span>
-                  {proj.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="text-xs font-medium px-2.5 py-1 rounded-md bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-2xs"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                </ul>
               </div>
 
-              {/* Right Column: Abstract Technical Diagram Illustration (No fake screenshots) */}
-              <div className="lg:col-span-5">
-                <div className="rounded-2xl bg-white dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-inner relative overflow-hidden">
-                  
-                  {/* Subtle Background Glow */}
-                  <div className="absolute top-0 right-0 w-48 h-48 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
-
-                  <div className="flex items-center justify-between pb-4 mb-6 border-b border-slate-100 dark:border-slate-800">
-                    <div className="flex items-center gap-2">
-                      <Shield className="w-5 h-5 text-emerald-500" />
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                        Knowledge Architecture
-                      </span>
-                    </div>
-                    <span className="text-[11px] font-mono text-slate-400">FSCD Based</span>
-                  </div>
-
-                  {/* Abstract Conceptual Modules Grid */}
-                  <div className="space-y-3.5">
-                    <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold text-xs">
-                        01
-                      </div>
-                      <div className="text-left">
-                        <div className="text-xs font-bold text-slate-900 dark:text-white">Emergency Question &amp; Answer Base</div>
-                        <div className="text-[11px] text-slate-500 dark:text-slate-400">Synthesized from operational field hand-notes</div>
-                      </div>
-                    </div>
-
-                    <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 flex items-center justify-center font-bold text-xs">
-                        02
-                      </div>
-                      <div className="text-left">
-                        <div className="text-xs font-bold text-slate-900 dark:text-white">Fire Safety Drill &amp; Evacuation Index</div>
-                        <div className="text-[11px] text-slate-500 dark:text-slate-400">Standard operating procedures for factory staff</div>
-                      </div>
-                    </div>
-
-                    <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 flex items-center justify-center font-bold text-xs">
-                        03
-                      </div>
-                      <div className="text-left">
-                        <div className="text-xs font-bold text-slate-900 dark:text-white">Equipment &amp; Inspection Checklists</div>
-                        <div className="text-[11px] text-slate-500 dark:text-slate-400">Extinguisher ratings, hydrants &amp; alarm logs</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 text-center">
-                    <span className="text-[11px] text-slate-400 dark:text-slate-500">
-                      Authentic CV Project · Hand-Notes Application Concept
-                    </span>
-                  </div>
-
-                </div>
+              {/* Download Action */}
+              <div className="mt-auto pt-4 border-t border-slate-200/80 dark:border-slate-800">
+                <a
+                  href={proj.downloadUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold bg-slate-900 text-white hover:bg-slate-800 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400 shadow-sm hover:shadow-md transition-all duration-200"
+                >
+                  <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>{proj.buttonLabel}</span>
+                  <ExternalLink className="w-3.5 h-3.5 opacity-75 shrink-0" aria-hidden="true" />
+                </a>
               </div>
-
-            </div>
-          </div>
-        ))}
+            </article>
+          ))}
+        </div>
 
       </div>
     </section>

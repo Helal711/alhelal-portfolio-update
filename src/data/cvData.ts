@@ -296,15 +296,70 @@ export const TRAINING_LIST: TrainingItem[] = [
 
 export const SELECTED_PROJECTS: ProjectItem[] = [
   {
+    id: "fire-app",
     title: "FIRE APP",
     tagline: "Fire Safety Reference & Compliance Knowledge Application",
-    description: "A specialized utility application developed from extensive hands-on operational field notes on industrial fire safety. The app systematically indexes essential answers, life-safety procedures, equipment inspection guidelines, and emergency protocols to assist floor supervisors during drills and compliance reviews.",
-    highlights: [
-      "Engineered from real-world industrial fire safety inspection notes and FSCD protocols.",
-      "Structured rapid lookup for fire hazard classification, extinguisher matching, and evacuation steps.",
-      "Designed as a portable reference utility supporting corporate workplace safety culture."
+    description:
+      "A bilingual fire safety knowledge and reference application designed to support employee awareness, workplace safety training, and compliance.",
+    icon: "fire-safety",
+    features: [
+      "100+ Fire Safety Questions & Answers.",
+      "Six Knowledge Categories.",
+      "Bangla & English Search.",
+      "Bookmark Important Information.",
+      "Bangla Text-to-Speech.",
+      "Monthly Safety Audit Records.",
+      "Offline Access & Bilingual Interface.",
+      "Customizable Font Size and Themes.",
+      "Emergency Fire Service Call.",
+      "PWA & Android App Support."
     ],
-    technologies: ["Safety Protocols", "Knowledge Architecture", "UI Design", "Emergency SOPs"]
+    buttonLabel: "Download FIRE APP",
+    downloadUrl: "https://drive.google.com/drive/folders/1TW6b4Xv0O-2ODN0jHh0AxE64LlMAdCw5?usp=sharing"
+  },
+  {
+    id: "helals-whistle",
+    title: "Helal's Whistle",
+    tagline: "Smart Whistle-Based Phone Finder | Android Application",
+    description:
+      "An Android application that helps users locate their misplaced phones by detecting whistle sounds through the device microphone.",
+    icon: "phone-sound",
+    features: [
+      "Smart Whistle Detection.",
+      "Find My Phone Functionality.",
+      "Sound Alert.",
+      "Flash Alert.",
+      "Vibration Alert.",
+      "14 Bilingual Quick Help Cards.",
+      "Modern Material Design 3 UI.",
+      "Customizable App Settings."
+    ],
+    buttonLabel: "Download Helal's Whistle",
+    downloadUrl: "https://drive.google.com/drive/folders/1G1AV5oQJk88hi1qzFPN7uDqd99c0ftsy?usp=sharing"
+  },
+  {
+    id: "paikari-bazar",
+    title: "Paikari Bazar (পাইকারি বাজার)",
+    tagline: "Wholesale Market Directory & Information Application",
+    description:
+      "A digital wholesale market directory designed to help users discover wholesale markets, shops, and business information across different categories.",
+    icon: "store",
+    features: [
+      "7 Main Product Categories.",
+      "167 Wholesale Markets.",
+      "153 Shop Listings.",
+      "187 Google Maps Links.",
+      "Bangla & English Smart Search.",
+      "Market, Shop & Product Search.",
+      "Category & City Filters.",
+      "Saved Markets & Favorites.",
+      "Google Maps Navigation.",
+      "Offline Data Support.",
+      "Recent Viewed Markets.",
+      "Click-to-Call & Copy Information."
+    ],
+    buttonLabel: "Download Paikari Bazar",
+    downloadUrl: "https://drive.google.com/drive/folders/1DHJtjOUB8J6stVuze--U1ewqv_BN4ttT?usp=sharing"
   }
 ];
 

@@ -64,11 +64,14 @@ export interface TrainingItem {
 }
 
 export interface ProjectItem {
+  id: string;
   title: string;
   tagline: string;
   description: string;
-  highlights: string[];
-  technologies: string[];
+  icon: 'fire-safety' | 'phone-sound' | 'store';
+  features: string[];
+  buttonLabel: string;
+  downloadUrl: string;
 }
 
 export interface AchievementItem {
