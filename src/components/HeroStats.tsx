@@ -1,7 +1,10 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { HERO_STATS } from '../data/cvData';
+import { calculateExperienceYears } from '../utils/experience';
 
 export const HeroStats: React.FC = () => {
+  const experienceYears = useMemo(() => calculateExperienceYears(), []);
+
   return (
     <section className="relative z-20 -mt-6 sm:-mt-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg p-6 sm:p-8">
@@ -14,7 +17,7 @@ export const HeroStats: React.FC = () => {
               }`}
             >
               <span className="font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white font-mono tracking-tight tabular-nums">
-                {stat.value}
+                {stat.id === 'experience' ? experienceYears : stat.value}
               </span>
               <span className="font-bold text-sm text-slate-800 dark:text-slate-200 mt-1">
                 {stat.label}

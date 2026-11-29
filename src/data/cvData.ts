@@ -8,11 +8,13 @@ import {
   AchievementItem
 } from '../types';
 
+import { calculateExperienceYears } from '../utils/experience';
+
 export const HERO_STATS = [
-  { value: "9.4", label: "Years Experience", description: "Official CV verified track record" },
-  { value: "04", label: "Major Organizations", description: "Multi-sector corporate exposure" },
-  { value: "BSc", label: "Computer Science Eng.", description: "Pundra Univ. of Science & Tech" },
-  { value: "10+", label: "Professional Trainings", description: "Certified in safety & compliance" }
+  { id: "experience", value: calculateExperienceYears(), label: "Years Experience", description: "Official CV verified track record" },
+  { id: "organizations", value: "04", label: "Major Organizations", description: "Multi-sector corporate exposure" },
+  { id: "education", value: "BSc", label: "Computer Science Eng.", description: "Pundra Univ. of Science & Tech" },
+  { id: "trainings", value: "10+", label: "Professional Trainings", description: "Certified in safety & compliance" }
 ];
 
 export const PROFESSIONAL_SUMMARY = {

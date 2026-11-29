@@ -29,6 +29,7 @@ const SOCIAL_LINKS = {
 
 // Initialize Application on DOM Ready
 document.addEventListener('DOMContentLoaded', () => {
+  initDynamicExperienceCounter();
   initTheme();
   initHeaderScroll();
   initNavigation();
@@ -38,6 +39,44 @@ document.addEventListener('DOMContentLoaded', () => {
   initPrintAndCopy();
   applyConfiguration();
 });
+
+/**
+ * Dynamic Experience Counter
+ * Calculates elapsed years from Official First Job Joining Date (18 June 2017)
+ * using timezone-safe UTC calendar dates. Returns "0.0" before the joining date.
+ */
+function calculateExperienceYears(year = 2017, month = 6, day = 18, referenceDate = new Date()) {
+  const MS_PER_DAY = 24 * 60 * 60 * 1000;
+  const DAYS_PER_YEAR = 365.2425;
+
+  const joiningUtc = Date.UTC(year, month - 1, day);
+  const todayUtc = Date.UTC(
+    referenceDate.getFullYear(),
+    referenceDate.getMonth(),
+    referenceDate.getDate()
+  );
+
+  const elapsedMs = todayUtc - joiningUtc;
+  if (elapsedMs <= 0) {
+    return '0.0';
+  }
+
+  const elapsedDays = elapsedMs / MS_PER_DAY;
+  const years = elapsedDays / DAYS_PER_YEAR;
+  return Math.max(0, years).toFixed(1);
+}
+
+function initDynamicExperienceCounter() {
+  const counters = document.querySelectorAll('.js-experience-years');
+  counters.forEach((el) => {
+    const rawDate = el.getAttribute('data-joining-date') || '2017-06-18';
+    const parts = rawDate.split('-').map(Number);
+    const year = parts[0] || 2017;
+    const month = parts[1] || 6;
+    const day = parts[2] || 18;
+    el.textContent = calculateExperienceYears(year, month, day);
+  });
+}
 
 /**
  * Apply Site Configuration to Elements
